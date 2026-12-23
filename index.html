@@ -91,9 +91,9 @@
     <svg class="d twinkle" style="right:5%;top:40px;width:28px;color:#fff" aria-hidden="true"><use href="#spark"/></svg>
     <div class="sheet">
       <div class="clip" aria-hidden="true"></div>
-      <h2>YOUR <span data-y="n">3</span>-YEAR FRIENDSHIP PERFORMANCE REVIEW</h2>
+      <h2>YOUR <span data-y="n">4</span>-YEAR FRIENDSHIP PERFORMANCE REVIEW</h2>
       <dl id="stats"></dl>
-      <p class="small">All figures were measured by feeling.</p>
+      <p class="small">All figures were measured by feeling. The feeling was guilt.</p>
       <div class="rate">
         <button id="rating" aria-label="Friendship rating: 10 out of 10"><span>Friendship rating:</span><b><i id="score">10</i>/10</b></button>
         <p>Despite occasionally having to deal with a defective friend.</p>
@@ -131,6 +131,13 @@
         <li>witness: one security camera (really, look up)</li>
       </ul>
     </div>
+    <div class="pilewrap">
+      <h3>The prosecution has submitted more photos</h3>
+      <p class="sub">Tap the pile to go through them.</p>
+      <div id="pile"></div>
+      <p class="count" id="count" role="status"></p>
+      <button class="btn" id="next">Next exhibit</button>
+    </div>
     <p class="hand more">More memories to come, hopefully with fewer arguments.</p>
   </section>
 
@@ -156,13 +163,20 @@
 
     <div class="trial">
       <div class="idcard">
-        <div class="mug" aria-hidden="true"><svg viewBox="0 0 120 110"><use href="#blob"/></svg></div>
-        <dl><div><dt>Name:</dt><dd>Me.</dd></div><div><dt>Occupation:</dt><dd>Professional Pain in the Ass.</dd></div><div><dt>Current Status:</dt><dd>Under Investigation.</dd></div></dl>
+        <div class="mug"><img src="assets/mugshot.jpg" width="480" height="600" alt="Mugshot of the defendant, grinning in a suit"></div>
+        <dl><div><dt>Name:</dt><dd>Me.</dd></div><div><dt>Occupation:</dt><dd>Professional Pain in the Ass.</dd></div><div><dt>Current Status:</dt><dd>Under Investigation.</dd></div><div><dt>Last words:</dt><dd>“Trust me, it’ll work.”</dd></div></dl>
       </div>
       <div class="charges">
         <h3>The charges</h3>
         <ul><li>Being unnecessarily stubborn.</li><li>Not apologizing when I should have.</li><li>Making a situation more complicated than necessary.</li><li>Occasionally having questionable decision-making skills.</li><li>Forgetting that communication is important.</li></ul>
       </div>
+    </div>
+    <p class="hand suit">He wore a suit to his own trial. It did not help.</p>
+    <div class="lie">
+      <h3>Cross-examine the defendant</h3>
+      <p>He is attached to a lie detector. Pick a question.</p>
+      <div class="qs" id="qs"></div>
+      <div class="reply" id="reply" aria-live="polite"><p class="hand">The defendant is sweating. Nobody has asked him anything yet.</p></div>
     </div>
     <button class="btn" id="reveal" data-once>REVEAL THE EVIDENCE</button>
 
@@ -172,6 +186,13 @@
         <div class="bag"><b>Evidence B</b><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="14" y="3" width="32" height="54" rx="7" fill="#43305a"/><rect x="18" y="9" width="24" height="40" rx="3" fill="#cbe7fb"/><rect x="20" y="33" width="20" height="11" rx="5.5" fill="#fff"/><g fill="#8f7cc4"><circle cx="25" cy="38.500" r="1.800"/><circle cx="30" cy="38.500" r="1.800"/><circle cx="35" cy="38.500" r="1.800"/></g></svg><p>I still didn’t apologize immediately.</p></div>
         <div class="bag"><b>Evidence C</b><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 50Q8 42 18 44H42Q50 44 50 34V24" fill="none" stroke="#b9a2f5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="29" r="17" fill="#f3a4bd"/><path d="M25 29a5 5 0 1 1-6 5 11 11 0 1 1 16 3" fill="none" stroke="#c4366e" stroke-width="3.500" stroke-linecap="round"/><path d="M48 20l-3-9M53 20l4-8" stroke="#8f7cc4" stroke-width="3" stroke-linecap="round"/></svg><p>I somehow thought waiting was a good strategy.</p></div>
       </div>
+      <div class="brain" id="brain">
+        <h3>Evidence D: a scan of his brain when he should have said sorry</h3>
+        <div style="--w:71%"><span>“If I wait, it’ll fix itself”</span><b>71%</b></div>
+        <div style="--w:19%"><span>“What if I just send a meme”</span><b>19%</b></div>
+        <div style="--w:8%"><span>Elevator music</span><b>8%</b></div>
+        <div style="--w:2%"><span>“Just say sorry, you donkey”</span><b>2%</b></div>
+      </div>
       <p class="plea"><span>THE DEFENDANT’S PLEA:</span> <strong class="stamp">GUILTY.</strong></p>
       <button class="btn" id="hear" data-once>Hear the sentence</button>
     </div>
@@ -180,6 +201,7 @@
       <h3>Sentence:</h3>
       <ol><li>Must become a better friend.</li><li>Must communicate more clearly.</li><li>Must stop letting stubbornness get in the way.</li><li>Must appreciate the people who matter.</li><li>Must improve his friendship performance immediately.</li></ol>
       <div class="stamp">NO APPEAL ALLOWED.</div>
+      <button id="appeal">File an appeal anyway</button>
     </div>
   </section>
 
@@ -198,6 +220,7 @@
         <div><dt>Sweetness</dt><dd>To balance out my questionable behaviour.</dd></div>
         <div><dt>Friendship points</dt><dd>A small attempt to recover lost reputation.</dd></div>
       </dl>
+      <p class="small">Ingredients: cocoa, sugar, regret. May contain traces of pride. Store away from the defendant, he will eat it.</p>
       <p class="big">Unfortunately, chocolate cannot reverse stupidity. But it is a good start.</p>
       <p class="hand">Please enjoy your chocolate. It comes with absolutely no obligation to forgive me.</p>
     </div>
@@ -210,7 +233,7 @@
       <p>I know I was wrong in how I handled things, and I should have apologized much earlier.</p>
       <p>I understand that you were counting on me, and I could have communicated much better instead of leaving you disappointed.</p>
       <p>What bothers me most is that I knew I was wrong, but still let my stubbornness get in the way of apologizing.</p>
-      <p>We’ve been friends for <span data-y="w">three</span> years, and I genuinely appreciate having you in my life. You’ve made university and so many ordinary days a lot more fun.</p>
+      <p>We’ve been friends for <span data-y="w">four</span> years, and I genuinely appreciate having you in my life. You’ve made university and so many ordinary days a lot more fun.</p>
       <p>I never want you to feel like I take you or our friendship for granted.</p>
       <p>I’m not expecting you to stop being mad just because I made this website. I just wanted to do something thoughtful to remind you how much I value you.</p>
       <p class="sorry">I’m genuinely sorry.</p>
@@ -222,7 +245,7 @@
   <section id="badges" class="sec" style="--bg:#cbe7fb;--next:#ffd3e0">
     <svg class="d drift" style="right:-60px;top:6px;width:140px" aria-hidden="true"><use href="#cloud"/></svg>
     <h2>ACHIEVEMENTS UNLOCKED</h2>
-    <p class="sub">Being friends with me should come with prizes.</p>
+    <p class="sub">Being friends with me should come with prizes. Or a salary.</p>
     <ul id="shelf"></ul>
     <button id="secret">CLICK HERE IF YOU’RE STILL MAD.</button>
   </section>
@@ -230,7 +253,7 @@
   <!-- 9. VERDICT -->
   <section id="verdict" class="sec" style="--bg:#ffd3e0;--next:#ffd3e0">
     <h2>SO... WHAT’S MY SENTENCE?</h2>
-    <p class="sub">There is no wrong answer. Nobody is told what you pick, including me.</p>
+    <p class="sub">Careful, this one is live: whatever you tap gets sent straight to my phone. All answers are allowed, including the rude one.</p>
     <div class="stage" id="stage" aria-hidden="true">
       <div class="actor"><svg viewBox="0 -10 120 120"><use href="#blob"/><path class="band" d="M20 33Q60 20 100 33L103 43Q60 29 16 43Z" fill="#c4366e"/></svg></div>
       <div class="cage"></div>
@@ -242,11 +265,13 @@
       <button data-v="3">I NEED MORE CHOCOLATE.</button>
     </div>
     <div id="answer" aria-live="polite" hidden data-h></div>
+    <p id="sent" role="status" hidden data-h></p>
     <div id="final" hidden data-h>
       <p>Whatever your verdict is, I’m genuinely grateful that you’re my friend.</p>
-      <p>Thank you for <span data-y="w">three</span> years of laughs, memories, random conversations, and putting up with me.</p>
+      <p>Thank you for <span data-y="w">four</span> years of laughs, memories, random conversations, and putting up with me.</p>
       <p>I appreciate you. ❤️</p>
       <p class="hand">Unfortunately for you, your subscription to my friendship has no cancellation button.</p>
+      <div class="tell" id="tellbox" hidden data-h><p>The verdict didn’t reach me. If you want, send it by hand:</p><a class="btn" id="tell" target="_blank" rel="noopener" href="https://wa.me/">Send it to me on WhatsApp</a></div>
       <div class="again"><h3>WANT TO INVESTIGATE THIS IDIOT AGAIN?</h3><button class="btn" id="restart">RESTART THE EXPERIENCE</button></div>
     </div>
   </section>

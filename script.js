@@ -1,5 +1,7 @@
 /* ---------- The one thing you might want to edit ---------- */
-const YEARS = 3; // change to 4 and every "3 / three" on the site updates
+const YEARS = 4; // every "4 / four" on the site comes from this number
+// Her verdict is sent here. Read it in the ntfy app or at https://ntfy.sh/ + this name.
+const NOTIFY = 'my-stupidity-verdict-d3ef873069cae1';
 
 /* ---------- Helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -16,27 +18,27 @@ $$('[data-y]').forEach(e => { e.textContent = e.dataset.y === 'n' ? YEARS : word
 
 /* ---------- Content ---------- */
 const STATS = [
-  ['Friendship duration', YEARS + '+ years'],
-  ['Memes exchanged', 'An unreasonable amount'],
-  ['Times you’ve tolerated my nonsense', 'Too many'],
-  ['Random conversations', 'Classified'],
-  ['Memories created', 'Countless'],
-  ['Times you’ve dealt with my overthinking', 'Unlimited'],
-  ['Arguments survived', 'At least one major incident'],
+  ['Friendship duration', YEARS + '+ years', 'no parole so far'],
+  ['Memes exchanged', 'An unreasonable amount', 'some of them were even funny'],
+  ['Times you’ve tolerated my nonsense', 'Too many', 'the counter broke in week one'],
+  ['Random conversations', 'Classified', 'for everyone’s safety'],
+  ['Memories created', 'Countless', 'mostly good, one recent exception'],
+  ['Times you’ve dealt with my overthinking', 'Unlimited', 'I’m overthinking this row right now'],
+  ['Arguments survived', 'At least one major incident', 'guess whose fault'],
 ];
 
 // Each card is the blob plus one prop.
 const CARDS = [
-  ['Unlimited Meme Subscription', 'Receive questionable memes at unpredictable hours.', '#ffd3e0', '<g transform="rotate(12 104 74)"><rect x="86" y="46" width="36" height="56" rx="7" fill="#43305a"/><rect x="90" y="52" width="28" height="42" rx="3" fill="#ffeeb0"/><path d="M97 66v4M111 66v4M96 78q8 10 16 0" stroke="#43305a" stroke-width="3.500" stroke-linecap="round" fill="none"/></g>'],
-  ['Free Entertainment', 'Occasional stupid jokes included at no additional cost.', '#ffeeb0', '<path d="M28 28Q6 14 6-6 28-8 44 8 50-14 60-20 70-14 76 8 92-8 114-6 114 14 92 28 60 12 28 28Z" fill="#e4749c"/><path d="M44 8Q48 18 46 21 60 14 74 21 72 14 76 8 70-14 60-20 50-14 44 8Z" fill="#8cc6ee"/><circle cx="6" cy="-6" r="6" fill="#ffd95e"/><circle cx="60" cy="-20" r="6" fill="#ffd95e"/><circle cx="114" cy="-6" r="6" fill="#ffd95e"/>'],
-  ['University Companion', 'Someone to make university days more entertaining.', '#dccfff', '<path d="M30 12V28Q60 38 90 28V12Z" fill="#2f2142"/><path d="M60-16 116 4 60 24 4 4Z" fill="#43305a"/><path d="M60 4 106 12V34" fill="none" stroke="#ffd95e" stroke-width="4"/><circle cx="106" cy="37" r="6" fill="#ffd95e"/>'],
-  ['Unlimited Random Conversations', 'From serious discussions to the most unnecessary topics imaginable.', '#fff9ee', '<path d="M82-18h36a12 12 0 0 1 12 12v8a12 12 0 0 1-12 12h-16l-11 11 1-11h-10a12 12 0 0 1-12-12v-8a12 12 0 0 1 12-12Z" fill="#8cc6ee"/><g fill="#fff"><circle cx="86" cy="-2" r="4"/><circle cx="100" cy="-2" r="4"/><circle cx="114" cy="-2" r="4"/></g><path d="M2-10h26a9 9 0 0 1 9 9v5a9 9 0 0 1-9 9l1 9-9-9H2a9 9 0 0 1-9-9v-5a9 9 0 0 1 9-9Z" fill="#e4749c"/><text x="15" y="8" text-anchor="middle" font-size="17" fill="#fff">?!</text>'],
-  ['Emotional Support', 'Someone who genuinely wants to listen when things get difficult.', '#ffd3e0', '<path d="M88 70h28v20a10 10 0 0 1-10 10H98a10 10 0 0 1-10-10Z" fill="#fff"/><path d="M116 76h4a7 7 0 0 1 0 14h-4" fill="none" stroke="#fff" stroke-width="5"/><path d="M97 62q-5-6 0-11t0-11M108 62q-5-6 0-11t0-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M102 92q-8-6-7-10 3-4 7 0 4-4 7 0 1 4-7 10Z" fill="#e4749c"/>'],
-  ['Personal Cheerleader', 'Someone who genuinely celebrates your achievements.', '#ffeeb0', '<g id="p"><path d="M18 66 4 30M102 66 116 30" stroke="#9179d8" stroke-width="7" stroke-linecap="round"/><g fill="#e4749c"><circle cx="0" cy="18" r="13"/><circle cx="-6" cy="30" r="9"/><circle cx="12" cy="26" r="9"/><circle cx="120" cy="18" r="13"/><circle cx="126" cy="30" r="9"/><circle cx="108" cy="26" r="9"/></g><g fill="#fff"><circle cx="1" cy="18" r="5"/><circle cx="119" cy="18" r="5"/></g></g>'],
-  ['Overthinking Hotline', 'Available 24/7, although the operator may occasionally be the problem.', '#fff9ee', '<path d="M13 54C10-10 110-10 107 54" fill="none" stroke="#43305a" stroke-width="7"/><rect x="3" y="46" width="18" height="30" rx="9" fill="#e4749c"/><rect x="99" y="46" width="18" height="30" rx="9" fill="#e4749c"/><path d="M108 74Q106 94 84 92" fill="none" stroke="#43305a" stroke-width="4"/><circle cx="82" cy="91" r="5" fill="#43305a"/>'],
-  [Word + '-Year Friendship Warranty', `Already survived ${word} years. No cancellation policy.`, '#dccfff', `<path d="M100 50 124 58V78Q122 96 100 106 78 96 76 78V58Z" fill="#ffd95e" stroke="#fff" stroke-width="4"/><text x="100" y="88" text-anchor="middle" font-size="27">${YEARS}</text>`],
-  ['Emergency Chocolate Support', 'Occasionally available in physical form.', '#ffe3d6', '<use href="#chocbar" x="82" y="42" width="48" height="64"/>'],
-  ['Permanent Access to My Nonsense', 'Unfortunately, this feature cannot be disabled.', '#ffd3e0', '<path d="M28 26Q34 2 60 2T92 26Q60 14 28 26Z" fill="#ffd95e"/><path d="M48 18Q50 4 60 2 70 4 72 18 60 15 48 18Z" fill="#8cc6ee"/><path d="M60 2V-10" stroke="#43305a" stroke-width="4"/><ellipse cx="42" cy="-12" rx="19" ry="6" fill="#e4749c"/><ellipse cx="78" cy="-12" rx="19" ry="6" fill="#e4749c"/>'],
+  ['Unlimited Meme Subscription', 'Receive questionable memes at unpredictable hours.<small>3 a.m. counts as business hours.</small>', '#ffd3e0', '<g transform="rotate(12 104 74)"><rect x="86" y="46" width="36" height="56" rx="7" fill="#43305a"/><rect x="90" y="52" width="28" height="42" rx="3" fill="#ffeeb0"/><path d="M97 66v4M111 66v4M96 78q8 10 16 0" stroke="#43305a" stroke-width="3.500" stroke-linecap="round" fill="none"/></g>'],
+  ['Free Entertainment', 'Occasional stupid jokes included at no additional cost.<small>You get exactly what you pay for.</small>', '#ffeeb0', '<path d="M28 28Q6 14 6-6 28-8 44 8 50-14 60-20 70-14 76 8 92-8 114-6 114 14 92 28 60 12 28 28Z" fill="#e4749c"/><path d="M44 8Q48 18 46 21 60 14 74 21 72 14 76 8 70-14 60-20 50-14 44 8Z" fill="#8cc6ee"/><circle cx="6" cy="-6" r="6" fill="#ffd95e"/><circle cx="60" cy="-20" r="6" fill="#ffd95e"/><circle cx="114" cy="-6" r="6" fill="#ffd95e"/>'],
+  ['University Companion', 'Someone to make university days more entertaining.<small>Studying not guaranteed. Complaining guaranteed.</small>', '#dccfff', '<path d="M30 12V28Q60 38 90 28V12Z" fill="#2f2142"/><path d="M60-16 116 4 60 24 4 4Z" fill="#43305a"/><path d="M60 4 106 12V34" fill="none" stroke="#ffd95e" stroke-width="4"/><circle cx="106" cy="37" r="6" fill="#ffd95e"/>'],
+  ['Unlimited Random Conversations', 'From serious discussions to the most unnecessary topics imaginable.<small>Never once stayed on topic.</small>', '#fff9ee', '<path d="M82-18h36a12 12 0 0 1 12 12v8a12 12 0 0 1-12 12h-16l-11 11 1-11h-10a12 12 0 0 1-12-12v-8a12 12 0 0 1 12-12Z" fill="#8cc6ee"/><g fill="#fff"><circle cx="86" cy="-2" r="4"/><circle cx="100" cy="-2" r="4"/><circle cx="114" cy="-2" r="4"/></g><path d="M2-10h26a9 9 0 0 1 9 9v5a9 9 0 0 1-9 9l1 9-9-9H2a9 9 0 0 1-9-9v-5a9 9 0 0 1 9-9Z" fill="#e4749c"/><text x="15" y="8" text-anchor="middle" font-size="17" fill="#fff">?!</text>'],
+  ['Emotional Support', 'Someone who genuinely wants to listen when things get difficult.<small>No joke on this one. I mean it.</small>', '#ffd3e0', '<path d="M88 70h28v20a10 10 0 0 1-10 10H98a10 10 0 0 1-10-10Z" fill="#fff"/><path d="M116 76h4a7 7 0 0 1 0 14h-4" fill="none" stroke="#fff" stroke-width="5"/><path d="M97 62q-5-6 0-11t0-11M108 62q-5-6 0-11t0-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M102 92q-8-6-7-10 3-4 7 0 4-4 7 0 1 4-7 10Z" fill="#e4749c"/>'],
+  ['Personal Cheerleader', 'Someone who genuinely celebrates your achievements.<small>Loudly. In public. You will be embarrassed.</small>', '#ffeeb0', '<g id="p"><path d="M18 66 4 30M102 66 116 30" stroke="#9179d8" stroke-width="7" stroke-linecap="round"/><g fill="#e4749c"><circle cx="0" cy="18" r="13"/><circle cx="-6" cy="30" r="9"/><circle cx="12" cy="26" r="9"/><circle cx="120" cy="18" r="13"/><circle cx="126" cy="30" r="9"/><circle cx="108" cy="26" r="9"/></g><g fill="#fff"><circle cx="1" cy="18" r="5"/><circle cx="119" cy="18" r="5"/></g></g>'],
+  ['Overthinking Hotline', 'Available 24/7, although the operator may occasionally be the problem.<small>Press 1 to overthink. Press 2 to overthink pressing 1.</small>', '#fff9ee', '<path d="M13 54C10-10 110-10 107 54" fill="none" stroke="#43305a" stroke-width="7"/><rect x="3" y="46" width="18" height="30" rx="9" fill="#e4749c"/><rect x="99" y="46" width="18" height="30" rx="9" fill="#e4749c"/><path d="M108 74Q106 94 84 92" fill="none" stroke="#43305a" stroke-width="4"/><circle cx="82" cy="91" r="5" fill="#43305a"/>'],
+  [Word + '-Year Friendship Warranty', `Already survived ${word} years. No cancellation policy.<small>No refunds. I lost the receipt.</small>`, '#dccfff', `<path d="M100 50 124 58V78Q122 96 100 106 78 96 76 78V58Z" fill="#ffd95e" stroke="#fff" stroke-width="4"/><text x="100" y="88" text-anchor="middle" font-size="27">${YEARS}</text>`],
+  ['Emergency Chocolate Support', 'Occasionally available in physical form.<small>In case of emergency, break wrapper.</small>', '#ffe3d6', '<use href="#chocbar" x="82" y="42" width="48" height="64"/>'],
+  ['Permanent Access to My Nonsense', 'Unfortunately, this feature cannot be disabled.<small>We contacted support. Support is also me.</small>', '#ffd3e0', '<path d="M28 26Q34 2 60 2T92 26Q60 14 28 26Z" fill="#ffd95e"/><path d="M48 18Q50 4 60 2 70 4 72 18 60 15 48 18Z" fill="#8cc6ee"/><path d="M60 2V-10" stroke="#43305a" stroke-width="4"/><ellipse cx="42" cy="-12" rx="19" ry="6" fill="#e4749c"/><ellipse cx="78" cy="-12" rx="19" ry="6" fill="#e4749c"/>'],
 ];
 
 const CHOCS = [
@@ -62,9 +64,42 @@ const ANSWERS = {
   3: ['AN EXCELLENT AND COMPLETELY REASONABLE DEMAND.', 'Chocolate negotiations are officially open.'],
 };
 
+// What you receive. Also used for the WhatsApp backup button if sending fails.
+const TELL = {
+  1: 'The court has reached a verdict: YOU’RE FORGIVEN (FOR NOW) 😂',
+  2: 'The court has reached a verdict: STILL MAD. TRY HARDER.',
+  3: 'The court has reached a verdict: I NEED MORE CHOCOLATE. 🍫',
+};
+
+const EXHIBITS = [
+  ['waiting', 'Live footage of you waiting for my apology.', 'Her sitting curled up on a chair, staring into the distance'],
+  ['trust-me', 'The exact face you make when I say “trust me, it’ll work.”', 'Her grimacing next to a box full of wires'],
+  ['soldering', 'You, holding a very hot metal stick. Suddenly I was ready to apologize.', 'Her smiling and holding up a soldering iron'],
+  ['side-eye', 'A side-eye so strong the emojis on the wall got scared.', 'Her giving a side-eye in front of an alphabet wall'],
+  ['wrap', 'The wrap had your full attention. I was also there, talking.', 'Her in profile, holding a wrap and an iced coffee'],
+  ['thumbs-up', 'You approving of me. Please note the date, it may not happen again.', 'The two of us outside, her giving a thumbs up'],
+  ['car', 'Rare footage of you not being mad at me. Scientists want to know how.', 'Her smiling in the sun in a car'],
+];
+
+// question, lie, truth (no lie = straight answer)
+const QUESTIONS = [
+  ['Did you know you were wrong?', 'Define ‘wrong.’', 'Yes. Immediately.'],
+  ['So why didn’t you apologize?', 'I was building suspense.', 'I’m stubborn and it was embarrassing.'],
+  ['What exactly was your plan?', 'It was a very detailed plan.', 'There was no plan. There has never been a plan.'],
+  ['Are you actually sorry?', '', 'Yes.'],
+];
+
+const REACTIONS = {
+  1: ['car', 'Please hold this expression for as long as possible.'],
+  2: ['soldering', 'Understood. I’ll apologize from over here.'],
+  3: ['wrap', 'The court recognizes a snack professional.'],
+};
+
 /* ---------- Render ---------- */
-$('#stats').innerHTML = STATS.map(([k, v]) => `<div><dt>${k}:</dt><dd><span class="f">${v}</span><span class="roll" aria-hidden="true">0</span></dd></div>`).join('');
-$('#cards').innerHTML = CARDS.map(([t, b, c, prop]) => `<button class="card" aria-pressed="false" style="--c:${c}"><span class="in"><span class="fr"><svg viewBox="-14 -30 148 142" aria-hidden="true"><use href="#blob" width="120" height="110"/>${prop.replace(' id="p"', '')}</svg><b>${t}</b></span><span class="bk" aria-hidden="true">${b}</span></span></button>`).join('');
+$('#qs').innerHTML = QUESTIONS.map(q => `<button>${q[0]}</button>`).join('');
+$('#pile').innerHTML = EXHIBITS.map(([f, c, a]) => `<figure class="ex"><img src="assets/${f}.jpg" width="800" height="1000" alt="${a}" decoding="async"><figcaption>${c}</figcaption></figure>`).join('');
+$('#stats').innerHTML = STATS.map(([k, v, n]) => `<div><dt>${k}:<small>${n}</small></dt><dd><span class="f">${v}</span><span class="roll" aria-hidden="true">0</span></dd></div>`).join('');
+$('#cards').innerHTML = CARDS.map(([t, b, c, prop]) => `<button class="card" aria-pressed="false" style="--c:${c}"><span class="in"><span class="fr"><svg viewBox="-14 -30 148 142" aria-hidden="true"><use href="#blob" width="120" height="110"/>${prop.replace(' id="p"', '')}</svg><b>${t}</b></span><span class="bk" aria-hidden="true"><span>${b.replace("<small>", "</span><small>")}</span></span></button>`).join('');
 $('#tray').innerHTML = CHOCS.map((c, i) => { const s = `<svg viewBox="0 0 60 60" aria-hidden="true" style="--i:${i}">${c}</svg>`; return i === 3 ? `<button id="bitten" aria-label="A chocolate with a bite missing">${s}</button>` : `<span>${s}</span>`; }).join('');
 const petals = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<circle cx="${(60 + 46 * Math.cos(a)).toFixed(1)}" cy="${(60 + 46 * Math.sin(a)).toFixed(1)}" r="13"/>`; }).join('');
 $('#shelf').innerHTML = Object.entries(BADGES).map(([id, [n, h, c, art]]) => `<li id="b-${id}"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="${c}">${petals}<circle cx="60" cy="60" r="48"/></g><circle cx="60" cy="60" r="43" fill="none" stroke="#fff" stroke-width="4"/>${art}</svg><b>${n}</b><p>${h}</p></li>`).join('');
@@ -141,7 +176,8 @@ $('#open').onclick = () => {
   $('#env').classList.add('on'); sfx.pop();
   $('#check').textContent = 'Checking whether this is necessary…';
   later(() => burst($('#env'), 18), 650);
-  later(() => { sfx.thud(); $('#check').textContent = 'It is not. Proceeding anyway.'; }, 1600);
+  later(() => { sfx.thud(); $('#check').textContent = 'It is not. Checking whether he is sorry…'; }, 1600);
+  later(() => { sfx.pop(); $('#check').textContent = 'Extremely. It’s getting awkward. Opening…'; }, 3100);
   later(() => {
     const w = $('#wipe');
     if (calm.matches || !w.animate) return enter();
@@ -150,7 +186,7 @@ $('#open').onclick = () => {
       w.animate([{ opacity: 1, transform: 'scale(5)' }, { opacity: 0, transform: 'scale(5)' }], { duration: 450 }).onfinish = () => w.getAnimations().forEach(x => x.cancel());
       a.target.cancel();
     };
-  }, 2800);
+  }, 4500);
 };
 function enter() {
   $('#welcome').hidden = true; show($('#main')); show($('#bar'));
@@ -194,6 +230,21 @@ $$('.card').forEach((c, i) => c.onclick = () => {
 $('#develop').onclick = () => { $('#pola').classList.add('on'); $('#cam').tabIndex = 0; sfx.pop(); later(() => { sfx.yay(); burst($('#pola'), 14, ['spark', 'star'], 230); }, 2300); };
 $('#cam').onclick = e => { sfx.squeak(); burst(e.currentTarget, 7, ['spark'], 60); toast('Security footage confirms it: we were having a good time.', 4500); };
 
+let pile = $$('.ex'), top1 = 0, tossing = false;
+function stack() {
+  pile.forEach((c, i) => { c.style.zIndex = pile.length - i; c.style.transform = i ? `translate(${(i % 2 ? 1 : -1) * Math.min(i, 3) * 4}px,${Math.min(i, 3) * 4}px) rotate(${[0, 4, -5, 3][Math.min(i, 3)]}deg)` : 'rotate(-1.5deg)'; c.setAttribute('aria-hidden', i > 0); });
+  $('#count').textContent = `Exhibit ${top1 + 1} of ${pile.length}`;
+}
+stack();
+$('#next').onclick = $('#pile').onclick = () => {
+  if (tossing) return;
+  tossing = true; const c = pile[0]; c.classList.add('toss'); sfx.pop();
+  setTimeout(() => {
+    pile.push(pile.shift()); top1 = (top1 + 1) % pile.length; c.classList.remove('toss'); stack(); tossing = false;
+    if (top1 === 0) toast('That’s all seven. None of them helped my case.');
+  }, calm.matches ? 0 : 320);
+};
+
 /* ---------- 5. Court ---------- */
 const LINES = ['Ow.', 'Okay, fair.', 'I’ve earned this.', 'You’re enjoying this.', 'Judge?? Hello??', 'He says it’s allowed.'];
 let pokes = 0, sayT;
@@ -204,14 +255,29 @@ $('#poke').onclick = e => {
   clearTimeout(sayT); sayT = later(() => { s.hidden = true; }, 2200);
   if (pokes === 3) award('teasing');
 };
+const REPLY = $('#reply').innerHTML;
+let quiz = [];
+$$('#qs button').forEach((b, i) => b.onclick = () => {
+  const [, lie, truth] = QUESTIONS[i], box = $('#reply');
+  quiz.forEach(clearTimeout); b.classList.add('done');
+  const say = (t, cls, stamp) => { box.innerHTML = `<p class="hand">“${t}”</p>` + (stamp ? `<span class="stamp ${cls}">${stamp}</span>` : ''); };
+  const honest = () => { say(truth, 'true', i === 3 ? 'TRUE. THE MACHINE DIDN’T EVEN BLINK.' : 'TRUE, UNFORTUNATELY'); sfx.pop(); };
+  if (!lie) { say('…'); quiz = [later(honest, 900)]; return; }
+  say(lie); sfx.squeak();
+  quiz = [later(() => { say(lie, '', i === 2 ? 'BIGGEST LIE RECORDED TODAY' : 'LIE DETECTED'); sfx.thud(); }, 1100), later(() => say('Okay okay okay'), 2700), later(honest, 3700)];
+});
+const DENIED = ['Denied.', 'Denied again.', 'Denied, but in a different font.', 'Judge Cocoa is melting from the stress.', 'Judge Cocoa has left the building.'];
+let appeals = 0;
+$('#appeal').onclick = e => { e.currentTarget.textContent = DENIED[Math.min(appeals++, DENIED.length - 1)]; sfx.thud(); };
 function bang() { const s = $('#scene'); s.classList.remove('bang'); void s.offsetWidth; s.classList.add('bang'); sfx.gavel(); }
 $('#reveal').onclick = e => {
   e.currentTarget.disabled = true; bang(); glide($('#scene'));
   later(() => {
     show($('#evidence')); glide($('.bags'));
     $$('.bag').forEach((b, i) => later(() => { b.classList.add('on'); sfx.thud(); }, 350 + i * 900));
-    later(() => { $('.plea').classList.add('on'); sfx.gavel(); glide($('.plea')); $('#scene').classList.add('sad'); }, 3300);
-    later(() => $('#hear').classList.add('on'), 4300);
+    later(() => { $('#brain').classList.add('on'); glide($('#brain')); }, 3600);
+    later(() => { $('.plea').classList.add('on'); sfx.gavel(); glide($('.plea')); $('#scene').classList.add('sad'); }, 7200);
+    later(() => $('#hear').classList.add('on'), 8200);
   }, 1000);
 };
 $('#hear').onclick = e => {
@@ -241,6 +307,22 @@ $('#mad').addEventListener('close', () => award('nonsense'));
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
 
 /* ---------- 9. Verdict ---------- */
+// Sends only the verdict text. The page tells her so above the buttons.
+let lastSent = 0;
+async function report(v) {
+  const s = $('#sent');
+  if (v === lastSent) return;
+  const changed = lastSent; lastSent = v;
+  s.textContent = 'Sending your verdict to the defendant…'; show(s);
+  try {
+    const res = await fetch('https://ntfy.sh/' + NOTIFY, { method: 'POST', body: (changed ? 'She changed her mind. ' : '') + TELL[v] });
+    if (!res.ok) throw 0;
+    if (lastSent === v) { s.textContent = 'Delivered. He is reading it through his fingers.'; $('#tellbox').hidden = true; }
+  } catch (_) {
+    if (lastSent !== v) return;
+    lastSent = 0; s.textContent = 'Not delivered. The defendant remains nervous.'; show($('#tellbox'));
+  }
+}
 const stage = $('#stage'); stage.dataset.v = 0;
 let run = [];
 $$('.choices button').forEach(b => b.onclick = () => {
@@ -252,7 +334,9 @@ $$('.choices button').forEach(b => b.onclick = () => {
   if (v === '1') { rain(['star', 'spark', 'heart'], 34); sfx.yay(); }
   if (v === '2') { let p = 0; $('#pct').textContent = 0; sfx.thud(); run.push(every(() => { if (p < 99) $('#pct').textContent = ++p; }, 700)); }
   if (v === '3') { rain(['chocbar'], 30); sfx.pop(); }
-  const a = $('#answer'); a.innerHTML = `<div><h3>${h}</h3>${ps.map(p => `<p>${p}</p>`).join('')}</div>`; show(a);
+  const a = $('#answer'); a.innerHTML = `<div><h3>${h}</h3>${ps.map(p => `<p>${p}</p>`).join('')}</div><figure class="mini"><img src="assets/${REACTIONS[v][0]}.jpg" width="800" height="1000" alt=""><figcaption>${REACTIONS[v][1]}</figcaption></figure>`; show(a);
+  report(v);
+  $('#tell').href = 'https://wa.me/?text=' + encodeURIComponent(TELL[v]);
   run.push(later(() => show($('#final')), 1500));
 });
 
@@ -269,6 +353,7 @@ $('#restart').onclick = () => {
   $$('#stats .roll').forEach(e => { e.textContent = 0; });
   $('#scene').classList.remove('sad', 'bang'); $('#toast').classList.remove('show');
   $('#mad1').hidden = false; $('.waiter').classList.remove('bend'); $('#cam').tabIndex = -1;
+  pile = $$('.ex'); top1 = 0; stack(); $('#reply').innerHTML = REPLY; $$('#qs .done').forEach(e => e.classList.remove('done')); appeals = 0; $('#appeal').textContent = 'File an appeal anyway';
   got.clear(); Object.entries(BADGES).forEach(([id, b]) => { $('#b-' + id + ' p').textContent = b[1]; });
   $('#tally').textContent = '0/5'; score = 10; $('#score').textContent = 10; pokes = 0; stage.dataset.v = 0;
   $('#check').textContent = NOTE;

@@ -1,7 +1,8 @@
 /* ---------- The one thing you might want to edit ---------- */
 const YEARS = 4; // every "4 / four" on the site comes from this number
-// Her verdict is sent here. Read it in the ntfy app or at https://ntfy.sh/ + this name.
-const NOTIFY = 'my-stupidity-verdict-d3ef873069cae1';
+// Paste a free access key from web3forms.com here and her verdict is emailed to you automatically.
+// Leave it empty and she gets a WhatsApp button instead.
+const EMAIL_KEY = '';
 
 /* ---------- Helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -307,15 +308,17 @@ $('#mad').addEventListener('close', () => award('nonsense'));
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
 
 /* ---------- 9. Verdict ---------- */
-// Sends only the verdict text. The page tells her so above the buttons.
+// With a key: emails only the verdict text, and the page says so above the buttons. Without: WhatsApp button.
+if (EMAIL_KEY) $('#rule').textContent = 'Careful, this one is live: whatever you tap gets sent straight to me. All answers are allowed, including the rude one.';
 let lastSent = 0;
 async function report(v) {
   const s = $('#sent');
+  if (!EMAIL_KEY) { show($('#tellbox')); return; }
   if (v === lastSent) return;
   const changed = lastSent; lastSent = v;
   s.textContent = 'Sending your verdict to the defendant…'; show(s);
   try {
-    const res = await fetch('https://ntfy.sh/' + NOTIFY, { method: 'POST', body: (changed ? 'She changed her mind. ' : '') + TELL[v] });
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: EMAIL_KEY, subject: 'The court has reached a verdict', message: (changed ? 'She changed her mind. ' : '') + TELL[v] }) });
     if (!res.ok) throw 0;
     if (lastSent === v) { s.textContent = 'Delivered. He is reading it through his fingers.'; $('#tellbox').hidden = true; }
   } catch (_) {
